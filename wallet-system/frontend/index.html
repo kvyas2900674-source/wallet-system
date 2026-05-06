@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WalletX — Payment Management System</title>
+  <meta name="description" content="WalletX: A full-featured digital wallet and payment management system. Register users, add money, transfer funds, and track transactions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- HEADER                                                  -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">₹</span>
+        <span class="logo-text">WalletX</span>
+      </div>
+      <p class="header-tagline">Wallet &amp; Payment Management System</p>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- TAB NAVIGATION                                          -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <nav class="tab-nav" role="tablist" aria-label="Main sections">
+    <button id="tab-register"     class="tab-btn active" role="tab" aria-selected="true"  aria-controls="section-register"     onclick="switchTab('register')">
+      <span class="tab-icon">👤</span> Register
+    </button>
+    <button id="tab-add-money"    class="tab-btn"        role="tab" aria-selected="false" aria-controls="section-add-money"    onclick="switchTab('add-money')">
+      <span class="tab-icon">💰</span> Add Money
+    </button>
+    <button id="tab-transfer"     class="tab-btn"        role="tab" aria-selected="false" aria-controls="section-transfer"     onclick="switchTab('transfer')">
+      <span class="tab-icon">🔁</span> Transfer
+    </button>
+    <button id="tab-transactions" class="tab-btn"        role="tab" aria-selected="false" aria-controls="section-transactions" onclick="switchTab('transactions')">
+      <span class="tab-icon">📋</span> Transactions
+    </button>
+    <button id="tab-balance"      class="tab-btn"        role="tab" aria-selected="false" aria-controls="section-balance"      onclick="switchTab('balance')">
+      <span class="tab-icon">🏦</span> Balance
+    </button>
+    <button id="tab-directory"    class="tab-btn"        role="tab" aria-selected="false" aria-controls="section-directory"    onclick="switchTab('directory'); fetchDirectory();">
+      <span class="tab-icon">📖</span> Directory
+    </button>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- MAIN CONTENT                                            -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <main class="main-content">
+
+    <!-- ─── SECTION 1: REGISTER USER ─────────────────────── -->
+    <section id="section-register" class="section active" role="tabpanel" aria-labelledby="tab-register">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon register-icon">👤</div>
+          <div>
+            <h1 class="card-title">Register New User</h1>
+            <p class="card-subtitle">Create an account and get your wallet instantly</p>
+          </div>
+        </div>
+
+        <form id="form-register" class="form" onsubmit="registerUser(event)" novalidate>
+          <div class="form-group">
+            <label for="reg-name" class="form-label">Full Name</label>
+            <input id="reg-name" type="text" class="form-input" placeholder="e.g. Arjun Sharma" required autocomplete="name" />
+          </div>
+
+          <div class="form-group">
+            <label for="reg-email" class="form-label">Email Address</label>
+            <input id="reg-email" type="email" class="form-input" placeholder="arjun@example.com" required autocomplete="email" />
+          </div>
+
+          <div class="form-group">
+            <label for="reg-phone" class="form-label">Phone Number</label>
+            <input id="reg-phone" type="tel" class="form-input" placeholder="9876543210" maxlength="15" required autocomplete="tel" />
+          </div>
+
+          <div class="form-group">
+            <label for="reg-password" class="form-label">Password</label>
+            <div class="input-wrapper">
+              <input id="reg-password" type="password" class="form-input" placeholder="Min. 8 characters" required autocomplete="new-password" />
+              <button type="button" class="toggle-pw" onclick="togglePassword('reg-password', this)" aria-label="Toggle password visibility">👁️</button>
+            </div>
+          </div>
+
+          <button id="btn-register" type="submit" class="btn btn-primary">
+            <span class="btn-text">Create Account &amp; Wallet</span>
+            <span class="btn-spinner hidden">⏳</span>
+          </button>
+        </form>
+
+        <div id="msg-register" class="message hidden" role="alert" aria-live="polite"></div>
+
+        <div id="register-result" class="result-card hidden">
+          <h3 class="result-title">✅ Account Created!</h3>
+          <div class="result-grid">
+            <div class="result-item">
+              <span class="result-label">User ID</span>
+              <span id="result-user-id" class="result-value">—</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">Wallet ID</span>
+              <span id="result-wallet-id" class="result-value">—</span>
+            </div>
+          </div>
+          <p class="result-note">📌 Save your Wallet ID — you'll need it for all operations.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SECTION 2: ADD MONEY ──────────────────────────── -->
+    <section id="section-add-money" class="section hidden" role="tabpanel" aria-labelledby="tab-add-money">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon add-money-icon">💰</div>
+          <div>
+            <h2 class="card-title">Add Money to Wallet</h2>
+            <p class="card-subtitle">Credit funds to any wallet instantly</p>
+          </div>
+        </div>
+
+        <form id="form-add-money" class="form" onsubmit="addMoney(event)" novalidate>
+          <div class="form-group">
+            <label for="add-wallet-id" class="form-label">Wallet ID</label>
+            <input id="add-wallet-id" type="number" class="form-input" placeholder="Enter your Wallet ID" min="1" required />
+          </div>
+
+          <div class="form-group">
+            <label for="add-amount" class="form-label">Amount (₹ INR)</label>
+            <div class="input-wrapper">
+              <span class="input-prefix">₹</span>
+              <input id="add-amount" type="number" class="form-input padded-left" placeholder="e.g. 5000" min="1" step="0.01" required />
+            </div>
+          </div>
+
+          <div class="quick-amounts">
+            <span class="quick-label">Quick:</span>
+            <button type="button" class="quick-btn" onclick="setAmount(500)">₹500</button>
+            <button type="button" class="quick-btn" onclick="setAmount(1000)">₹1,000</button>
+            <button type="button" class="quick-btn" onclick="setAmount(5000)">₹5,000</button>
+            <button type="button" class="quick-btn" onclick="setAmount(10000)">₹10,000</button>
+          </div>
+
+          <button id="btn-add-money" type="submit" class="btn btn-success">
+            <span class="btn-text">Add Money</span>
+            <span class="btn-spinner hidden">⏳</span>
+          </button>
+        </form>
+
+        <div id="msg-add-money" class="message hidden" role="alert" aria-live="polite"></div>
+
+        <div id="add-money-result" class="result-card hidden">
+          <h3 class="result-title">💰 Money Added!</h3>
+          <div class="balance-display">
+            <span class="balance-label">New Balance</span>
+            <span id="result-new-balance" class="balance-amount">₹0.00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SECTION 3: TRANSFER MONEY ────────────────────── -->
+    <section id="section-transfer" class="section hidden" role="tabpanel" aria-labelledby="tab-transfer">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon transfer-icon">🔁</div>
+          <div>
+            <h2 class="card-title">Transfer Money</h2>
+            <p class="card-subtitle">Send funds between wallets securely</p>
+          </div>
+        </div>
+
+        <form id="form-transfer" class="form" onsubmit="transferMoney(event)" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="sender-wallet-id" class="form-label">From Wallet ID</label>
+              <input id="sender-wallet-id" type="number" class="form-input" placeholder="Sender Wallet ID" min="1" required />
+            </div>
+            <div class="transfer-arrow">→</div>
+            <div class="form-group">
+              <label for="receiver-wallet-id" class="form-label">To Wallet ID</label>
+              <input id="receiver-wallet-id" type="number" class="form-input" placeholder="Receiver Wallet ID" min="1" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="transfer-amount" class="form-label">Amount (₹ INR)</label>
+            <div class="input-wrapper">
+              <span class="input-prefix">₹</span>
+              <input id="transfer-amount" type="number" class="form-input padded-left" placeholder="e.g. 1000" min="1" step="0.01" required />
+            </div>
+          </div>
+
+          <button id="btn-transfer" type="submit" class="btn btn-warning">
+            <span class="btn-text">Send Money</span>
+            <span class="btn-spinner hidden">⏳</span>
+          </button>
+        </form>
+
+        <div id="msg-transfer" class="message hidden" role="alert" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ─── SECTION 4: VIEW TRANSACTIONS ─────────────────── -->
+    <section id="section-transactions" class="section hidden" role="tabpanel" aria-labelledby="tab-transactions">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon txn-icon">📋</div>
+          <div>
+            <h2 class="card-title">Transaction History</h2>
+            <p class="card-subtitle">View all transactions for a wallet</p>
+          </div>
+        </div>
+
+        <form id="form-transactions" class="form form-inline" onsubmit="viewTransactions(event)" novalidate>
+          <div class="form-group flex-grow">
+            <label for="txn-wallet-id" class="form-label">Wallet ID</label>
+            <input id="txn-wallet-id" type="number" class="form-input" placeholder="Enter Wallet ID" min="1" required />
+          </div>
+          <button id="btn-view-txn" type="submit" class="btn btn-primary form-btn-inline">
+            <span class="btn-text">View History</span>
+            <span class="btn-spinner hidden">⏳</span>
+          </button>
+        </form>
+
+        <div id="msg-transactions" class="message hidden" role="alert" aria-live="polite"></div>
+
+        <div id="txn-result" class="hidden">
+          <div class="txn-header-bar">
+            <span id="txn-owner-label" class="txn-owner"></span>
+            <span id="txn-count-badge" class="txn-badge">0 transactions</span>
+          </div>
+          <div class="table-wrapper">
+            <table class="txn-table" id="txn-table">
+              <thead>
+                <tr>
+                  <th>Txn ID</th>
+                  <th>Type</th>
+                  <th>Amount (₹)</th>
+                  <th>Status</th>
+                  <th>Date &amp; Time</th>
+                </tr>
+              </thead>
+              <tbody id="txn-tbody">
+                <!-- filled by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SECTION 5: CHECK BALANCE ─────────────────────── -->
+    <section id="section-balance" class="section hidden" role="tabpanel" aria-labelledby="tab-balance">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon balance-icon">🏦</div>
+          <div>
+            <h2 class="card-title">Check Balance</h2>
+            <p class="card-subtitle">View current wallet balance and owner info</p>
+          </div>
+        </div>
+
+        <form id="form-balance" class="form form-inline" onsubmit="checkBalance(event)" novalidate>
+          <div class="form-group flex-grow">
+            <label for="bal-wallet-id" class="form-label">Wallet ID</label>
+            <input id="bal-wallet-id" type="number" class="form-input" placeholder="Enter Wallet ID" min="1" required />
+          </div>
+          <button id="btn-check-balance" type="submit" class="btn btn-primary form-btn-inline">
+            <span class="btn-text">Check Balance</span>
+            <span class="btn-spinner hidden">⏳</span>
+          </button>
+        </form>
+
+        <div id="msg-balance" class="message hidden" role="alert" aria-live="polite"></div>
+
+        <div id="balance-result" class="hidden">
+          <div class="wallet-card">
+            <div class="wallet-card-top">
+              <span class="wallet-card-label">Current Balance</span>
+              <span id="bal-currency" class="wallet-card-currency">INR</span>
+            </div>
+            <div id="bal-amount" class="wallet-card-amount">₹0.00</div>
+            <div class="wallet-card-bottom">
+              <span class="wallet-card-label">Owner</span>
+              <span id="bal-owner" class="wallet-card-owner">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SECTION 6: DIRECTORY ─────────────────────────── -->
+    <section id="section-directory" class="section hidden" role="tabpanel" aria-labelledby="tab-directory">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon txn-icon">📖</div>
+          <div>
+            <h2 class="card-title">User Directory</h2>
+            <p class="card-subtitle">List of all users and their Wallet IDs</p>
+          </div>
+        </div>
+
+        <div id="dir-result">
+          <div class="table-wrapper">
+            <table class="txn-table">
+              <thead>
+                <tr>
+                  <th>User ID</th>
+                  <th>Name</th>
+                  <th>Contact</th>
+                  <th>Wallet ID</th>
+                  <th>Current Balance</th>
+                </tr>
+              </thead>
+              <tbody id="dir-tbody">
+                <tr><td colspan="5" style="text-align:center;padding:28px;color:var(--text-muted)">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- FOOTER                                                  -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <footer class="footer">
+    <p>WalletX · 21CSC205P DBMS Lab · SRM Institute · Built with Flask + MySQL</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
